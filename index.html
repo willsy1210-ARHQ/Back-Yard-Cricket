@@ -66,7 +66,6 @@
 <section class="panel">
 <h2>Players</h2>
 <div class="two"><label>Choose batter<select id="batterSelect"><option value="">Select batter</option><option value="__new">+ Add new batter</option></select></label><label>Choose bowler<select id="bowlerSelect"><option value="">Select bowler</option><option value="__new">+ Add new bowler</option></select></label></div>
-<div class="two" style="margin-top:9px"><label id="newBatterWrap" class="hidden">New batter name<input id="batterInput" placeholder="Enter batter name"></label><label id="newBowlerWrap" class="hidden">New bowler name<input id="bowlerInput" placeholder="Enter bowler name"></label></div>
 <div class="two" style="margin-top:10px"><button class="primary" id="setBatter">SET BATTER</button><button class="primary" id="setBowler">SET BOWLER</button></div>
 <p class="status" id="message">Enter the batter and bowler to begin.</p>
 </section>
@@ -80,6 +79,11 @@
 <section id="setup" class="hidden">
 <section class="panel"><h2>Edit match details</h2>
 <div class="stack"><label>Match name<input id="editMatchName"></label><div class="two"><label>Team 1<input id="editTeamA"></label><label>Team 2<input id="editTeamB"></label></div><div class="two"><label>Team 1 colour<input id="editColorA" type="color"></label><label>Team 2 colour<input id="editColorB" type="color"></label></div><button class="primary" id="saveDetails">SAVE DETAILS</button></div></section>
+<section class="panel"><h2>Team player lists</h2><p class="muted">Add players here before scoring. They will appear in the batter and bowler dropdowns.</p>
+<div class="two">
+<div><h3 id="rosterATitle">Team 1 players</h3><label>Add player<input id="rosterAInput" placeholder="Player name"></label><button class="primary" id="addRosterA" style="width:100%;margin-top:8px">ADD TO TEAM 1</button><div id="rosterAList" class="muted" style="margin-top:8px"></div></div>
+<div><h3 id="rosterBTitle">Team 2 players</h3><label>Add player<input id="rosterBInput" placeholder="Player name"></label><button class="primary" id="addRosterB" style="width:100%;margin-top:8px">ADD TO TEAM 2</button><div id="rosterBList" class="muted" style="margin-top:8px"></div></div>
+</div></section>
 </section>
 </main>
 </div>
@@ -104,15 +108,21 @@ function battingReady(){let i=current(),m=active();if(!m.tossDone){say('Complete
 function bowlerFigures(i){return i.bowlers.find(x=>x.name===i.bowler)}
 function addBowler(i,kind,r,w=false){let b=bowlerFigures(i);if(!b){b={name:i.bowler,balls:0,runs:0,wickets:0};i.bowlers.push(b)}if(kind==='normal'||kind==='bye'||kind==='legbye')b.balls++;if(kind==='wide'||kind==='noball'){}else b.runs+=r;if(kind==='wide')b.runs++;if(kind==='noball')b.runs++;if(w)b.wickets++}
 function refreshPlayerMenus(){
- let i=current(), batter=$('batterSelect'), bowler=$('bowlerSelect');
- const names=[...new Set(i.batters.map(x=>x.name))];
- batter.innerHTML='<option value="">Select batter</option>'+names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join('')+'<option value="__new">+ Add new batter</option>';
- const bowlNames=[...new Set(i.bowlers.map(x=>x.name))];
- bowler.innerHTML='<option value="">Select bowler</option>'+bowlNames.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join('')+'<option value="__new">+ Add new bowler</option>';
- batter.value=i.batter?.name||'';
- bowler.value=i.bowler||'';
- $('newBatterWrap').classList.toggle('hidden',batter.value!=='__new');
- $('newBowlerWrap').classList.toggle('hidden',bowler.value!=='__new');
+ let m=active(),i=current(),bat=$('batterSelect'),bowl=$('bowlerSelect');
+ m.playersA=Array.isArray(m.playersA)?m.playersA:[];
+ m.playersB=Array.isArray(m.playersB)?m.playersB:[];
+ let batRoster=i.team===m.teamA?m.playersA:m.playersB;
+ let bowlRoster=i.team===m.teamA?m.playersB:m.playersA;
+ let batNames=[...new Set([...batRoster,...i.batters.map(x=>x.name)])];
+ let bowlNames=[...new Set([...bowlRoster,...i.bowlers.map(x=>x.name)])];
+ bat.innerHTML='<option value="">Select batter</option>'+batNames.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join('');
+ bowl.innerHTML='<option value="">Select bowler</option>'+bowlNames.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join('');
+ bat.value=i.batter?.name||''; bowl.value=i.bowler||'';
+ $('rosterATitle').textContent=m.teamA+' players'; $('rosterBTitle').textContent=m.teamB+' players';
+ $('addRosterA').textContent='ADD TO '+m.teamA.toUpperCase(); $('addRosterB').textContent='ADD TO '+m.teamB.toUpperCase();
+ $('rosterAList').innerHTML=m.playersA.map(n=>`<div class="matchrow"><span>${safe(n)}</span><button data-remove-roster="A" data-name="${safe(n)}">REMOVE</button></div>`).join('')||'No players added yet.';
+ $('rosterBList').innerHTML=m.playersB.map(n=>`<div class="matchrow"><span>${safe(n)}</span><button data-remove-roster="B" data-name="${safe(n)}">REMOVE</button></div>`).join('')||'No players added yet.';
+ document.querySelectorAll('[data-remove-roster]').forEach(btn=>btn.onclick=()=>{let list=btn.dataset.removeRoster==='A'?m.playersA:m.playersB;let idx=list.indexOf(btn.dataset.name);if(idx>=0)list.splice(idx,1);save();paint()});
 }
 function paint(){let m=active();if(!m)return;let i=current(),[a,b]=totals(m);$('tossPanel').classList.toggle('hidden',!!m.tossDone);$('board').classList.toggle('hidden',!m.tossDone);$('tossChoice').classList.toggle('hidden',!m.tossWinner);if(m.tossWinner)$('tossWinnerText').textContent=m.tossWinner+' won the toss. What do they choose?';$('gameTitle').textContent=m.name||'Backyard Test';$('gameTeams').textContent=m.teamA+' v '+m.teamB;$('board').style.setProperty('--bat',i.team===m.teamA?m.colorA:m.colorB);$('board').style.setProperty('--bowl',i.team===m.teamA?m.colorB:m.colorA);$('battingTeam').textContent=i.team;$('inningsLabel').textContent=inningsNames[m.current]+' INNINGS';$('stateLabel').textContent=m.complete?'MATCH COMPLETE':i.done?'INNINGS ENDED':i.wickets+'/'+(i.maxWickets||m.maxWickets||4)+' WICKETS';$('wickets').textContent=i.wickets;$('runs').textContent=i.runs;$('overs').textContent=overs(i.balls);$('position').textContent=m.current===0?'No lead yet':m.current===3?'Target: '+Math.max(0,(i.team===m.teamA?b-a:a-b)+1):Math.abs(a-b)+' run lead';$('batterDisplay').textContent=i.batter?.name||'Not entered';$('batterFigures').textContent=(i.batter?.runs||0)+' ('+(i.batter?.balls||0)+')';$('bowlerDisplay').textContent=i.bowler||'Not entered';let bf=bowlerFigures(i);$('bowlerFigures').textContent=bf?overs(bf.balls)+' · '+bf.wickets+'/'+bf.runs:'0.0 · 0/0';$('setBatter').disabled=!m.tossDone||i.done||m.complete||!!(i.batter&&!i.batter.out);$('setBowler').disabled=!m.tossDone||i.done||m.complete;$('endInningsBtn').disabled=!m.tossDone||i.done||m.complete;$('nextInningsBtn').classList.toggle('hidden',!i.done||m.complete);$('nextInningsBtn').disabled=!i.done||m.complete;$('undoBtn').disabled=!undo.length;document.querySelectorAll('[data-run],#wicketBtn,#wideBtn,#noBallBtn,#byeBtn,#legByeBtn').forEach(x=>x.disabled=!battingReadySilent());$('editMatchName').value=m.name;$('editTeamA').value=m.teamA;$('editTeamB').value=m.teamB;$('editColorA').value=m.colorA;$('editColorB').value=m.colorB;refreshPlayerMenus();renderScorecard()}
 function battingReadySilent(){let i=current(),m=active();return !!m.tossDone&&!m.complete&&!i.done&&!!i.batter&&!i.batter.out&&!!i.bowler}
@@ -133,10 +143,10 @@ function decideToss(choice){let m=active();if(!m||!m.tossWinner)return;let other
 $('chooseBatBtn').onclick=()=>decideToss('bat');$('chooseBowlBtn').onclick=()=>decideToss('bowl');
 $('createBtn').onclick=create;$('homeBtn').onclick=showHome;$('backBtn').onclick=showHome;
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-$('batterSelect').onchange=()=>{$('newBatterWrap').classList.toggle('hidden',$('batterSelect').value!=='__new')};
-$('bowlerSelect').onchange=()=>{$('newBowlerWrap').classList.toggle('hidden',$('bowlerSelect').value!=='__new')};
-$('setBatter').onclick=()=>{let i=current(),choice=$('batterSelect').value,name=choice==='__new'?$('batterInput').value.trim():choice;if(!name){say('Choose a batter or add a new name.');return}if(i.batter&&!i.batter.out){say('Record a wicket before changing batter.');return}if(i.wickets>=(i.maxWickets||active().maxWickets||4))return;snapshot();let existing=i.batters.find(x=>x.name===name&&!x.out);i.batter=existing||{name,runs:0,balls:0,out:false};if(!existing)i.batters.push(i.batter);$('batterInput').value='';save();paint();say(name+' is batting.')};
-$('setBowler').onclick=()=>{let i=current(),choice=$('bowlerSelect').value,name=choice==='__new'?$('bowlerInput').value.trim():choice;if(!name)return say('Choose a bowler or add a new name.');if(i.balls>0&&i.bowler===name&&i.balls%6===0)return say('Choose a different bowler for the new over.');snapshot();i.bowler=name;$('bowlerInput').value='';save();paint();say(name+' is bowling.')};
+$('setBatter').onclick=()=>{let i=current(),name=$('batterSelect').value;if(!name){say('Add players in Teams & match setup, then choose a batter.');return}if(i.batter&&!i.batter.out){say('Record a wicket before changing batter.');return}if(i.wickets>=(i.maxWickets||active().maxWickets||4))return;snapshot();let existing=i.batters.find(x=>x.name===name&&!x.out);i.batter=existing||{name,runs:0,balls:0,out:false};if(!existing)i.batters.push(i.batter);save();paint();say(name+' is batting.')};
+$('setBowler').onclick=()=>{let i=current(),name=$('bowlerSelect').value;if(!name){say('Add players in Teams & match setup, then choose a bowler.');return}if(i.balls>0&&i.bowler===name&&i.balls%6===0)return say('Choose a different bowler for the new over.');snapshot();i.bowler=name;save();paint();say(name+' is bowling.')};
+function addRosterPlayer(side){let m=active(),input=$(side==='A'?'rosterAInput':'rosterBInput'),name=input.value.trim();if(!name)return say('Enter a player name first.');let list=side==='A'?(m.playersA||(m.playersA=[])):(m.playersB||(m.playersB=[]));if(list.some(n=>n.toLowerCase()===name.toLowerCase()))return say('That player is already in the team list.');snapshot();list.push(name);input.value='';save();paint();say(name+' added to '+(side==='A'?m.teamA:m.teamB)+'.')}
+$('addRosterA').onclick=()=>addRosterPlayer('A');$('addRosterB').onclick=()=>addRosterPlayer('B');
 document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>addRuns(Number(b.dataset.run)));
 $('wicketBtn').onclick=addWicket;$('wideBtn').onclick=()=>addRuns(0,'wide');$('noBallBtn').onclick=()=>addRuns(0,'noball');$('byeBtn').onclick=()=>addRuns(1,'bye');$('legByeBtn').onclick=()=>addRuns(1,'legbye');
 $('endInningsBtn').onclick=endInnings;$('nextInningsBtn').onclick=nextInnings;
