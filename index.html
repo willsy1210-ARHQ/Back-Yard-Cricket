@@ -7,7 +7,7 @@
 <title>Backyard Cricket Scoreboard</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f7f8f4;background:#041b13;color-scheme:dark;--green:#063b29;--green2:#0b5138;--gold:#f5c400;--cream:#f4f2e8;--line:#46735f;--muted:#bdc9c1}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#176443 0,#082c1e 42%,#03140e 100%)}button,input,select{font:inherit}button{border:1px solid #47715e;border-radius:10px;padding:13px 15px;min-height:46px;font-weight:800;background:linear-gradient(180deg,#14563b,#083b29);color:#fff;letter-spacing:.2px;cursor:pointer}button:active{opacity:.78}button:disabled{opacity:.35;cursor:not-allowed}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background-color:#24452d;background-image:linear-gradient(180deg,rgba(8,28,20,.16) 0%,rgba(7,25,16,.28) 42%,rgba(4,20,10,.48) 100%),radial-gradient(ellipse at 8% 42%,rgba(22,67,35,.92) 0 10%,transparent 30%),radial-gradient(ellipse at 28% 34%,rgba(41,76,38,.9) 0 12%,transparent 31%),radial-gradient(ellipse at 54% 38%,rgba(18,57,31,.92) 0 13%,transparent 32%),radial-gradient(ellipse at 83% 35%,rgba(37,76,39,.94) 0 14%,transparent 34%),linear-gradient(180deg,#9fc7dc 0%,#c1d4d8 22%,#536e45 48%,#294b27 72%,#18351d 100%);background-attachment:fixed}button,input,select{font:inherit}button{border:1px solid #47715e;border-radius:10px;padding:13px 15px;min-height:46px;font-weight:800;background:linear-gradient(180deg,#14563b,#083b29);color:#fff;letter-spacing:.2px;cursor:pointer}button:active{opacity:.78}button:disabled{opacity:.35;cursor:not-allowed}
 .wrap{max-width:1000px;margin:auto;padding:18px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding:8px 2px 16px;border-bottom:4px solid var(--gold)}.brand{font-size:clamp(21px,4vw,30px);font-weight:950;letter-spacing:-.7px;color:#fff}.sub{font-size:12px;color:#d4ddd6;margin-top:4px;letter-spacing:1.6px;text-transform:uppercase}.panel{background:linear-gradient(145deg,rgba(12,55,38,.98),rgba(3,27,19,.98));color:#f7f8f4;border:1px solid var(--line);border-radius:15px;padding:16px;margin:13px 0;box-shadow:0 8px 24px #0003}.hidden{display:none!important}h2{font-size:17px;margin:0 0 13px;color:#fff;text-transform:uppercase;letter-spacing:.6px;border-left:6px solid var(--gold);padding-left:10px}.muted{color:var(--muted);font-size:13px}.stack{display:grid;gap:11px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:12px;color:#d3ded6;font-weight:750;text-transform:uppercase;letter-spacing:.4px}input{display:block;width:100%;margin-top:6px;padding:12px;border-radius:9px;border:1px solid #668574;background:#f4f2e8;color:#09271b;min-width:0}input[type=color]{height:45px;padding:4px;background:#f4f2e8}select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:9px;border:1px solid #668574;background:#f4f2e8;color:#09271b;min-width:0}.primary{background:linear-gradient(180deg,#ffdc29,#e7ae00);color:#09271b;border:1px solid #ffe16a}.danger{background:linear-gradient(180deg,#d93b35,#a71919);color:white;border:1px solid #f17a70}.quiet{background:#0b3928;color:#fff;border:1px solid #668574}.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #ffffff24}.matchrow:first-child{border-top:0}.matchrow strong{display:block}.matchrow small{color:#c3d0c7}
 .scoreboard{border:1px solid #8aa997;border-radius:17px;padding:15px;color:#fff;background:linear-gradient(145deg,#0a3928,#03170f);box-shadow:0 12px 32px #0005;overflow:hidden;position:relative}.scorehead{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#10291d;background:var(--cream);margin:-15px -15px 14px;padding:12px 16px}.scorehead span:last-child{background:var(--gold);padding:5px 12px;border-radius:5px;margin:-5px 0}.team{font-size:clamp(22px,4vw,34px);font-weight:950;margin:0;padding:13px 15px;background:var(--bat,#205ca8);border-left:8px solid #fff;color:#fff;text-transform:uppercase;letter-spacing:.3px}.score{font-size:clamp(54px,10vw,76px);font-weight:950;line-height:1.02;margin:8px 0 4px;color:#fff;letter-spacing:-2px}.score small{font-size:15px}.meta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding:10px 12px;background:#ffffff16;border-top:1px solid #ffffff25;font-size:13px;font-weight:800;color:#f5f2e8}.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.players>div{background:#031b13;border:1px solid #47715e;border-radius:10px;padding:11px 12px;min-width:0}.players>div:first-child{border-left:7px solid var(--bat,#205ca8)}.players>div:last-child{border-left:7px solid var(--bowl,#bd2929)}.players small{display:block;font-size:10px;font-weight:900;letter-spacing:1px;color:#cbd8cf}.players strong{display:block;margin-top:4px;font-size:18px}.players span{font-weight:750;color:#f4f2e8}.nav{display:flex;gap:8px;overflow:auto;margin:12px 0}.nav button{white-space:nowrap}.nav .active{background:var(--gold);color:#09271b;border-color:#ffe16a}.runs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.runs button{font-size:20px;min-height:58px}.wide{grid-column:span 2}.sectionline{display:flex;justify-content:space-between;align-items:center;gap:8px}.status{font-size:12px;color:#d1ded5;margin-top:8px}.foot{font-size:12px;color:#c0cdc4;line-height:1.5}.scoreboard+.panel{margin-top:14px}
 @media(min-width:700px){.runs{grid-template-columns:repeat(8,1fr)}.scoreboard{padding:20px}.scorehead{margin:-20px -20px 17px;padding:14px 20px}.players strong{font-size:20px}}
@@ -38,6 +38,70 @@
 .ov-lower{display:grid;grid-template-columns:1.25fr .9fr;gap:12px;margin:0 10px 12px}.ov-table{background:#fff;color:#111;border:1px solid #bfc6c1}.ov-table-head,.ov-table-row{display:grid;grid-template-columns:42px minmax(0,1fr) 65px 92px;gap:6px;align-items:center;padding:8px 7px}.ov-table-head{background:#d8ddda;font-size:10px;font-weight:950;text-transform:uppercase}.ov-table-row{border-top:1px solid #c4cbc6;font-size:12px;font-weight:800}.ov-table-row strong{font-size:14px}.ov-table-row .team-chip{width:17px;height:22px;display:inline-block;background:var(--chip)}.ov-table-row .ov-state{font-size:9px;text-align:center;padding:5px 3px;background:#e8ece9}.ov-table-row.current .ov-state{background:#d9f0d8}.ov-players{display:grid;align-content:start;gap:10px}.ov-player{background:#fff;color:#111;border:1px solid #c3c9c5}.ov-player label{display:block;background:#d8ddda;color:#111;padding:7px 9px;font-size:10px;font-weight:950}.ov-player div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;font-weight:950}.ov-player strong{font-size:clamp(14px,2.8vw,19px);overflow-wrap:anywhere}.ov-player b{font-size:clamp(18px,3.5vw,25px);white-space:nowrap}.ov-footer{padding:8px 12px;background:#fff;color:#555;border-top:1px solid #bfc6c1;font-size:10px;font-weight:850;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
 @media(max-width:620px){.ov-lower{grid-template-columns:1fr}.ov-table-head,.ov-table-row{grid-template-columns:32px minmax(0,1fr) 52px 76px;gap:4px;padding:7px 5px}.ov-banner{align-items:flex-start}.ov-matchname{max-width:48%}}
 @media(max-width:480px){.sc-table-head,.sc-table-row{grid-template-columns:minmax(0,1fr) 28px 28px 65px;gap:4px;padding:8px 5px}.ov-innings{grid-template-columns:minmax(0,1fr) auto 42px;gap:6px}.sc-bowl-row{grid-template-columns:minmax(0,1fr) auto 48px}}
+
+/* Channel 7-style innings summary: one compact card per innings */
+.ov-innings-section{margin:12px 10px;background:#fff;border:1px solid #c5cbc7;color:#111}
+.ov-inn-card{border-top:1px solid #cbd1cd;background:#fff;color:#111}
+.ov-inn-card.is-current{box-shadow:inset 5px 0 0 #e31b23;background:#fbfcfb}
+.ov-inn-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;background:#e6e9e7}
+.ov-inn-team{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;text-transform:uppercase}
+.ov-inn-team .team-chip{display:inline-block;width:9px;height:23px;background:var(--chip);flex:none}
+.ov-inn-status{font-size:9px;font-weight:950;color:#536057;white-space:nowrap}
+.ov-inn-main{display:flex;align-items:baseline;gap:12px;padding:4px 12px 6px}
+.ov-inn-score{font-size:clamp(30px,5vw,43px);font-weight:1000;letter-spacing:-1px;line-height:1.05}
+.ov-inn-overs{font-size:11px;font-weight:900;color:#59645e}
+.ov-inn-best{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e0e4e1;background:#f7f8f6}
+.ov-inn-best>div{padding:6px 10px;min-width:0}
+.ov-inn-best>div+div{border-left:2px solid #c0c9c2}
+.ov-inn-best label{display:block;color:#59645e;font-size:9px;font-weight:950;letter-spacing:.6px;margin-bottom:3px}
+.ov-inn-best span{display:block;font-size:11px;font-weight:750;overflow-wrap:anywhere}
+.ov-inn-best b{font-size:14px;font-weight:1000;margin-left:4px;white-space:nowrap}
+.ov-inn-best small{font-size:10px;color:#59645e;white-space:nowrap}
+@media(max-width:480px){.ov-inn-best>div{padding:6px}.ov-inn-best span{font-size:10px}.ov-inn-best b{font-size:12px}.ov-inn-team{font-size:10px}}
+/* Expanded broadcast match-centre layout */
+.ov-match-status{margin:12px 10px;background:#e31b23;color:#fff;padding:12px 14px;font-size:clamp(15px,3vw,22px);font-weight:1000;text-align:center;text-transform:uppercase}
+.ov-section{margin:14px 10px 0;background:#fff;border:1px solid #c5cbc7;color:#111}
+.ov-section-title{padding:9px 12px;background:#d8ddda;color:#111;font-size:13px;font-weight:1000;letter-spacing:.7px;text-transform:uppercase;border-bottom:2px solid #aeb8b2}
+.ov-innings-head,.ov-innings-row{display:grid;grid-template-columns:48px minmax(0,1fr) 82px 72px;gap:7px;align-items:center;padding:9px 10px}
+.ov-innings-head{background:#174a32;color:#fff;font-size:10px;font-weight:950;text-transform:uppercase}
+.ov-innings-row{border-top:1px solid #cbd1cd;font-size:12px;font-weight:800}
+.ov-innings-row strong{font-size:17px;white-space:nowrap}.ov-innings-row small{font-size:11px;color:#59645e;text-align:right}.ov-innings-row .ov-inn-team{display:flex;align-items:center;gap:7px;min-width:0}.ov-innings-row .team-chip{width:8px;height:24px;flex:none;background:var(--chip)}
+.ov-leaders{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 10px 0}
+.ov-leader-panel{background:#fff;border:1px solid #c5cbc7;color:#111;min-width:0}
+.ov-leader-head{padding:9px 11px;background:#d8ddda;font-size:12px;font-weight:1000;text-transform:uppercase}
+.ov-leader-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:7px;align-items:center;padding:9px 10px;border-top:1px solid #d5dad7;font-size:12px;font-weight:800}
+.ov-leader-row .rank{font-size:11px;color:#68736c}.ov-leader-row strong{font-size:16px;white-space:nowrap}.ov-leader-row small{display:block;color:#657169;font-size:10px;font-weight:700;margin-top:2px}.ov-empty{padding:12px;color:#6b756f;font-size:12px}
+.ov-current{margin:14px 10px 12px;background:#fff;border:1px solid #c5cbc7;color:#111}.ov-current-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}.ov-current-cell{padding:10px 12px;min-width:0}.ov-current-cell+ .ov-current-cell{border-left:1px solid #c5cbc7}.ov-current-cell label{display:block;color:#536057;font-size:10px;font-weight:950;letter-spacing:.7px}.ov-current-cell strong{display:block;margin-top:4px;font-size:17px;overflow-wrap:anywhere}.ov-current-cell span{font-size:12px;color:#536057;font-weight:800}
+@media(max-width:620px){.ov-leaders{grid-template-columns:1fr}.ov-innings-head,.ov-innings-row{grid-template-columns:36px minmax(0,1fr) 68px 58px;gap:5px;padding:8px 6px}.ov-innings-row strong{font-size:15px}.ov-current-grid{grid-template-columns:1fr}.ov-current-cell+.ov-current-cell{border-left:0;border-top:1px solid #c5cbc7}}
+
+
+/* Broadcast graphic finish: crisp Seven-inspired white panels, team colour straps and red match-state bar */
+.overview-hero{border:3px solid rgba(255,255,255,.92);border-radius:2px;background:#f5f6f4;box-shadow:0 12px 34px #0008;outline:1px solid #203b2b}
+.ov-banner{position:relative;min-height:78px;padding:12px 70px 12px 24px;border-bottom:3px solid #9da6a0;background:linear-gradient(105deg,#fff 0%,#f7f8f7 72%,#e7ebe8 100%)}
+.ov-banner:before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:#e31b23;transform:skew(-13deg);transform-origin:top left}
+.ov-brand strong{font-size:clamp(22px,4.5vw,34px);letter-spacing:-1.2px}
+.ov-brand small{font-size:12px;letter-spacing:1.2px;color:#303832}
+.ov-seven{position:absolute;right:16px;top:8px;color:#e31b23;font-size:54px;line-height:1;font-weight:1000;font-style:italic;letter-spacing:-7px}
+.ov-matchname{padding-right:8px;font-size:clamp(11px,2.2vw,15px)}
+.ov-match-status{margin:12px 10px;background:linear-gradient(90deg,#d90917,#ef2028);padding:12px 14px;box-shadow:0 2px 3px #0002;letter-spacing:.4px}
+.ov-section{border:1px solid #aeb8b1;background:#fff;box-shadow:0 2px 5px #0003}
+.ov-section-title{background:#174a32;color:#fff;border-bottom:4px solid #e5b72d;padding:10px 13px;font-size:14px}
+.ov-inn-card{border-top:2px solid #aeb8b1}
+.ov-inn-card.is-current{box-shadow:inset 6px 0 0 #e31b23;background:#fff}
+.ov-inn-top{background:var(--inn-colour,#174a32);color:#fff;padding:8px 12px}
+.ov-inn-team{font-size:13px;color:#fff}
+.ov-inn-status{color:#fff;background:#0002;padding:4px 7px;border-radius:2px}
+.ov-inn-main{padding:7px 14px 9px;background:#fff}
+.ov-inn-score{font-size:clamp(38px,6vw,54px);color:#101010}
+.ov-inn-overs{font-size:12px;color:#323b35;border-left:2px solid #929b95;padding-left:12px}
+.ov-inn-best{background:#e9eeea;border-top:2px solid #aeb8b1}
+.ov-inn-best>div{padding:8px 12px}
+.ov-inn-best label{color:#174a32;font-size:10px}
+.ov-inn-best span{font-size:12px;color:#171c19}
+.ov-inn-best b{font-size:15px;color:#101010}
+.ov-footer{background:#e3e7e4;color:#303832;border-top:2px solid #aeb7b1}
+@media(max-width:620px){.ov-banner{padding-right:55px}.ov-seven{font-size:43px;right:10px}.ov-matchname{max-width:44%}}
+
 </style>
 </head>
 <body>
@@ -164,7 +228,7 @@ function renderScorecard(){
   let batColor=i.team===m.teamA?m.colorA:m.colorB;
   let bowlColor=i.team===m.teamA?m.colorB:m.colorA;
   return `<section class="panel scorecard-innings" style="--team-colour:${batColor};--opponent-colour:${bowlColor}">
-   <div class="sc-head"><div><span class="sc-kicker">${inningsNames[n]} INNINGS</span><h2>${safe(i.team)}</h2></div><div class="sc-total">${i.runs}/${i.wickets}</div></div>
+   <div class="sc-head"><div><span class="sc-kicker">${inningsNames[n]} INNINGS</span><h2>${safe(i.team)}</h2></div><div class="sc-total">${i.wickets}/${i.runs}</div></div>
    <div class="sc-summary"><span>${overs(i.balls)} overs</span><span>${i.extras} extras</span><span>${i.done?'Innings complete':'In progress'}</span></div>
    <h3 class="sc-section-title">Batting</h3>
    <div class="sc-table"><div class="sc-table-head"><span>Batter</span><span>R</span><span>B</span><span>Status</span></div>
@@ -176,20 +240,35 @@ function renderScorecard(){
 }
 function renderOverview(){
  let m=active();if(!m)return;
- let [a,b]=totals(m),i=current();
- let status=m.complete?'MATCH COMPLETE':!m.tossDone?'AWAITING TOSS':i.done?'INNINGS COMPLETE':'IN PLAY';
- let leadText=m.complete?(m.result||'Match complete'):!m.tossDone?'Toss pending':m.current===0?'First innings underway':m.current===1?`${Math.abs(a-b)} RUNS ${a===b?'LEVEL':a>b?m.teamA+' LEAD':m.teamB+' LEAD'} AFTER FIRST INNINGS`:m.current===2?`${Math.abs(a-b)} RUNS ${a===b?'LEVEL':a>b?m.teamA+' LEAD':m.teamB+' LEAD'} OVERALL`:`${i.team} NEED ${Math.max(0,(i.team===m.teamA?b-a:a-b)+1)} RUNS TO WIN`;
- let scoreA=m.innings.filter(x=>x.team===m.teamA).map(x=>x.runs).reduce((x,y)=>x+y,0),scoreB=m.innings.filter(x=>x.team===m.teamB).map(x=>x.runs).reduce((x,y)=>x+y,0);
- let rows=m.innings.map((x,n)=>{let colour=x.team===m.teamA?m.colorA:m.colorB;let label=x.done?'COMPLETE':n===m.current?'IN PROGRESS':'NOT STARTED';return `<div class="ov-table-row ${n===m.current&&!m.complete?'current':''}"><span>${n+1}${n===0?'st':n===1?'nd':n===2?'rd':'th'}</span><span style="display:flex;align-items:center;gap:7px;min-width:0"><i class="team-chip" style="--chip:${colour}"></i><span style="overflow-wrap:anywhere">${safe(x.team)}</span></span><strong>${x.runs}/${x.wickets}</strong><span class="ov-state">${label}</span></div>`}).join('');
- let batter=i.batter?`${safe(i.batter.name)}`:'Not selected',batterFigures=i.batter?`${i.batter.runs}* (${i.batter.balls})`:'—';
- let bf=bowlerFigures(i),bowler=i.bowler?safe(i.bowler):'Not selected',bowlerFiguresText=bf?`${bf.wickets}/${bf.runs} · ${overs(bf.balls)} ov`:'—';
+ const [a,b]=totals(m),i=current();
+ const teamTotalA=m.innings.filter(x=>x.team===m.teamA).reduce((v,x)=>v+x.runs,0);
+ const teamTotalB=m.innings.filter(x=>x.team===m.teamB).reduce((v,x)=>v+x.runs,0);
+ const currentStatus=m.complete?'MATCH COMPLETE':!m.tossDone?'AWAITING TOSS':i.done?'INNINGS COMPLETE':'IN PLAY';
+ let situation='';
+ if(!m.tossDone) situation='TOSS REQUIRED TO START THE MATCH';
+ else if(m.complete) situation=(m.result||'MATCH COMPLETE').toUpperCase();
+ else if(m.current===0) situation=`${i.team} BATTING FIRST · ${i.wickets}/${i.runs} · ${overs(i.balls)} OVERS`;
+ else if(m.current===1){let lead=Math.abs(teamTotalA-teamTotalB);situation=lead===0?'SCORES LEVEL AFTER THE FIRST INNINGS':`${teamTotalA>teamTotalB?m.teamA:m.teamB} LEAD BY ${lead} AFTER THE FIRST INNINGS`;}
+ else if(m.current===2){let lead=teamTotalA-teamTotalB;situation=lead===0?'SCORES LEVEL · THIRD INNINGS UNDERWAY':`${lead>0?m.teamA:m.teamB} LEAD BY ${Math.abs(lead)} · THIRD INNINGS UNDERWAY`;}
+ else {let battingPrior=i.team===m.teamA?m.innings.filter((x,n)=>x.team===m.teamA&&n<3).reduce((v,x)=>v+x.runs,0):m.innings.filter((x,n)=>x.team===m.teamB&&n<3).reduce((v,x)=>v+x.runs,0);let oppTotal=i.team===m.teamA?teamTotalB:teamTotalA;let target=oppTotal-battingPrior+1;let need=Math.max(0,target-i.runs);situation=need===0?`${i.team} HAVE REACHED THE TARGET`:`${i.team} NEED ${need} MORE ${need===1?'RUN':'RUNS'} TO WIN`;}
+ const inningsRows=m.innings.map((inn,n)=>{
+  const colour=inn.team===m.teamA?m.colorA:m.colorB;
+  const state=inn.done?'COMPLETE':n===m.current&&!m.complete?'IN PROGRESS':'NOT STARTED';
+  const bestBat=inn.batters.slice().sort((x,y)=>(Number(y.runs)||0)-(Number(x.runs)||0))[0];
+  const bestBowl=inn.bowlers.slice().sort((x,y)=>(Number(y.wickets)||0)-(Number(x.wickets)||0)||(Number(x.runs)||0)-(Number(y.runs)||0))[0];
+  const batText=bestBat?`${safe(bestBat.name)} <b>${Number(bestBat.runs)||0}${bestBat.out?'':'*'}</b> <small>(${Number(bestBat.balls)||0})</small>`:'—';
+  const bowlText=bestBowl?`${safe(bestBowl.name)} <b>${Number(bestBowl.wickets)||0}/${Number(bestBowl.runs)||0}</b> <small>(${overs(Number(bestBowl.balls)||0)})</small>`:'—';
+  return `<div class="ov-inn-card ${n===m.current&&!m.complete?'is-current':''}">
+   <div class="ov-inn-top" style="--inn-colour:${colour}"><span class="ov-inn-team"><i class="team-chip" style="--chip:${colour}"></i><b>${n+1}${n===0?'ST':n===1?'ND':n===2?'RD':'TH'} INNINGS · ${safe(inn.team)}</b></span><span class="ov-inn-status">${state}</span></div>
+   <div class="ov-inn-main"><strong class="ov-inn-score">${inn.wickets}/${inn.runs}</strong><span class="ov-inn-overs">${overs(inn.balls)} OVERS</span></div>
+   <div class="ov-inn-best"><div><label>TOP BATTER</label><span>${batText}</span></div><div><label>BEST BOWLING</label><span>${bowlText}</span></div></div>
+  </div>`;
+ }).join('');
  $('overviewContent').innerHTML=`<section class="overview-hero">
- <div class="ov-banner"><div><strong>BACKYARD TEST</strong><small>MATCH OVERVIEW · ${status}</small></div><div class="ov-matchname">${safe(m.teamA)} v ${safe(m.teamB)}<br><small>4 wickets per innings</small></div></div>
- <div class="ov-team-block"><div class="ov-team-bar" style="--ov-colour:${m.colorA}"><span>${safe(m.teamA)}</span><small>${m.innings.some(x=>x.team===m.teamA&&x===i)?'BATTING':''}</small></div><div class="ov-scoreline"><strong>${scoreA}</strong><span>${m.innings.filter(x=>x.team===m.teamA).map(x=>overs(x.balls)+' ov').join(' · ')||'No innings yet'}</span></div></div>
- <div class="ov-team-block"><div class="ov-team-bar" style="--ov-colour:${m.colorB}"><span>${safe(m.teamB)}</span><small>${m.innings.some(x=>x.team===m.teamB&&x===i)?'BATTING':''}</small></div><div class="ov-scoreline"><strong>${scoreB}</strong><span>${m.innings.filter(x=>x.team===m.teamB).map(x=>overs(x.balls)+' ov').join(' · ')||'No innings yet'}</span></div></div>
- <div class="ov-result">${safe(leadText)}</div>
- <div class="ov-lower"><div class="ov-table"><div class="ov-table-head"><span>Inn</span><span>Team</span><span>Score</span><span>Status</span></div>${rows||'<div class="ov-table-row">Toss not completed yet</div>'}</div><div class="ov-players"><div class="ov-player"><label>CURRENT BATTER</label><div><strong>${batter}</strong><b>${batterFigures}</b></div></div><div class="ov-player"><label>CURRENT BOWLER</label><div><strong>${bowler}</strong><b>${bowlerFiguresText}</b></div></div></div></div>
- <div class="ov-footer"><span>${safe(m.name||'Backyard Test')}</span><span>${m.tossDone?'Current innings: '+(m.current+1)+' of 4':'Awaiting toss'}</span></div>
+ <div class="ov-banner"><div class="ov-brand"><strong>BACKYARD TEST</strong><small>MATCH CENTRE · ${currentStatus}</small></div><div class="ov-matchname">${safe(m.teamA)} v ${safe(m.teamB)}<br><small>4 INNINGS · ${m.maxWickets||4} WICKETS PER INNINGS</small></div><div class="ov-seven">7</div></div>
+ <div class="ov-match-status">${safe(situation)}</div>
+ <div class="ov-section ov-innings-section"><div class="ov-section-title">INNINGS SCORECARD · BEST PERFORMANCE EACH INNINGS</div>${inningsRows||'<div class="ov-empty">No innings started yet.</div>'}</div>
+ <div class="ov-footer"><span>${safe(m.name||'Backyard Test')}</span><span>${m.complete?'FINAL RESULT':m.tossDone?'INNINGS '+(m.current+1)+' OF 4':'AWAITING TOSS'}</span></div>
  </section>`;
 }
 function create(){let a=$('newTeamA').value.trim(),b=$('newTeamB').value.trim();if(!a||!b||a.toLowerCase()===b.toLowerCase()){alert('Enter two different team names.');return}let max=Math.max(1,Math.min(10,parseInt($('newMaxWickets').value,10)||4));let m=makeMatch($('newMatchName').value.trim()||'Backyard Test',a,b,$('newColorA').value,$('newColorB').value);m.maxWickets=max;m.innings=[freshInn(a,max)];matches.unshift(m);activeId=m.id;undo=[];save();showGame()}
