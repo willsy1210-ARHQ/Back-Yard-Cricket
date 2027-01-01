@@ -16,7 +16,7 @@
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div><div class="brand">BACKYARD CRICKET</div><div class="sub">Four-wicket Test scoreboard</div></div><button class="quiet" id="homeBtn">My matches</button></header>
+<header class="top"><div><div class="brand">BACKYARD CRICKET</div><div class="sub">Backyard Test scoreboard</div></div><button class="quiet" id="homeBtn">My matches</button></header>
 
 <main id="home">
 <section class="panel">
@@ -31,6 +31,11 @@
 <label>Team 1 colour<input id="newColorA" type="color" value="#205ca8"></label>
 <label>Team 2 colour<input id="newColorB" type="color" value="#bd2929"></label>
 </div>
+<label>Wickets per innings<select id="newMaxWickets">
+<option value="1">1 wicket</option><option value="2">2 wickets</option><option value="3">3 wickets</option>
+<option value="4" selected>4 wickets</option><option value="5">5 wickets</option><option value="6">6 wickets</option>
+<option value="7">7 wickets</option><option value="8">8 wickets</option><option value="9">9 wickets</option><option value="10">10 wickets</option>
+</select></label>
 <button class="primary" id="createBtn">CREATE MATCH</button>
 </div>
 </section>
@@ -124,13 +129,13 @@ function checkResult(){let m=active(),i=current();if(m.current===3){let [a,b]=to
 function endInnings(){let m=active(),i=current();if(i.done||m.complete)return;if(!i.batters.length){say('Enter a batter and score before ending the innings.');return}if(!confirm('End this innings?'))return;snapshot();i.done=true;save();paint();say('Innings ended. Select NEXT INNINGS when ready.')}
 function nextInnings(){let m=active(),i=current();if(!i.done||m.complete)return;if(m.current===3){let[a,b]=totals(m);m.complete=true;m.result=a===b?'Match tied':a>b?m.teamA+' won':m.teamB+' won';save();paint();say('Match complete: '+m.result);return}snapshot();let next=m.current+1;let team=next%2===0?m.firstBatting:(m.firstBatting===m.teamA?m.teamB:m.teamA);m.innings.push(freshInn(team,m.maxWickets||4));m.current=next;save();paint();say('Next innings: '+team+' batting.')}
 $('flipTossBtn').onclick=()=>{let m=active();if(!m||m.tossDone)return; m.tossWinner=Math.random()<0.5?m.teamA:m.teamB;save();paint();$('tossMessage').textContent='The coin has been tossed.'};
-function decideToss(choice){let m=active();if(!m||!m.tossWinner)return;let other=m.tossWinner===m.teamA?m.teamB:m.teamA;m.firstBatting=choice==='bat'?m.tossWinner:other;m.innings=[freshInn(m.firstBatting)];m.current=0;m.tossDone=true;save();paint();say(m.tossWinner+' won the toss and chose to '+(choice==='bat'?'bat':'bowl')+'. '+m.firstBatting+' will bat first.')}
+function decideToss(choice){let m=active();if(!m||!m.tossWinner)return;let other=m.tossWinner===m.teamA?m.teamB:m.teamA;m.firstBatting=choice==='bat'?m.tossWinner:other;m.innings=[freshInn(m.firstBatting,m.maxWickets||4)];m.current=0;m.tossDone=true;save();paint();say(m.tossWinner+' won the toss and chose to '+(choice==='bat'?'bat':'bowl')+'. '+m.firstBatting+' will bat first.')}
 $('chooseBatBtn').onclick=()=>decideToss('bat');$('chooseBowlBtn').onclick=()=>decideToss('bowl');
 $('createBtn').onclick=create;$('homeBtn').onclick=showHome;$('backBtn').onclick=showHome;
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $('batterSelect').onchange=()=>{$('newBatterWrap').classList.toggle('hidden',$('batterSelect').value!=='__new')};
 $('bowlerSelect').onchange=()=>{$('newBowlerWrap').classList.toggle('hidden',$('bowlerSelect').value!=='__new')};
-$('setBatter').onclick=()=>{let i=current(),choice=$('batterSelect').value,name=choice==='__new'?$('batterInput').value.trim():choice;if(!name){say('Choose a batter or add a new name.');return}if(i.batter&&!i.batter.out){say('Record a wicket before changing batter.');return}if(i.wickets>=4)return;snapshot();let existing=i.batters.find(x=>x.name===name&&!x.out);i.batter=existing||{name,runs:0,balls:0,out:false};if(!existing)i.batters.push(i.batter);$('batterInput').value='';save();paint();say(name+' is batting.')};
+$('setBatter').onclick=()=>{let i=current(),choice=$('batterSelect').value,name=choice==='__new'?$('batterInput').value.trim():choice;if(!name){say('Choose a batter or add a new name.');return}if(i.batter&&!i.batter.out){say('Record a wicket before changing batter.');return}if(i.wickets>=(i.maxWickets||active().maxWickets||4))return;snapshot();let existing=i.batters.find(x=>x.name===name&&!x.out);i.batter=existing||{name,runs:0,balls:0,out:false};if(!existing)i.batters.push(i.batter);$('batterInput').value='';save();paint();say(name+' is batting.')};
 $('setBowler').onclick=()=>{let i=current(),choice=$('bowlerSelect').value,name=choice==='__new'?$('bowlerInput').value.trim():choice;if(!name)return say('Choose a bowler or add a new name.');if(i.balls>0&&i.bowler===name&&i.balls%6===0)return say('Choose a different bowler for the new over.');snapshot();i.bowler=name;$('bowlerInput').value='';save();paint();say(name+' is bowling.')};
 document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>addRuns(Number(b.dataset.run)));
 $('wicketBtn').onclick=addWicket;$('wideBtn').onclick=()=>addRuns(0,'wide');$('noBallBtn').onclick=()=>addRuns(0,'noball');$('byeBtn').onclick=()=>addRuns(1,'bye');$('legByeBtn').onclick=()=>addRuns(1,'legbye');
